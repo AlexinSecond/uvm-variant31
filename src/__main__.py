@@ -1,21 +1,22 @@
-"""Stage 1 entry point: print the intermediate representation."""
+"""Stage 2 entry point: create a binary file and show test bytes."""
 
 import sys
 
 from .cli import parse_args
-from .parser import parse_program
+from .assembler import assemble_file
+from .codec import encode, format_bytes
 from .spec import FAILURE, SUCCESS
 
 
 def main(argv=None):
-    """Parse source text; binary output will be added in stage 2."""
+    """Assemble text and report errors without a Python traceback."""
     args = parse_args(argv)
     try:
-        program = parse_program(args.input.read_text(encoding="utf-8-sig"))
-        print(f"Parsed instructions: {len(program)}")
+        program = assemble_file(args.input, args.output)
+        print(f"Assembled instructions: {len(program)}")
         if args.test:
             for instruction in program:
-                print(instruction.describe())
+                print(format_bytes(encode(instruction)))
         return SUCCESS
     except (ValueError, OSError) as error:
         print(f"Error: {error}", file=sys.stderr)
