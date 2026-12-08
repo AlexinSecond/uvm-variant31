@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+output/
+work/
+*.bin
+*.zip
+*.log
