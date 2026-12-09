@@ -3,7 +3,7 @@
 from .codec import decode
 from .memory import Memory
 from .spec import COMMAND_BYTES, LOAD, READ, REGISTER_COUNT, WRITE
-from .spec import signed_word
+from .spec import SIGN, ZERO, signed_word
 
 
 class Machine:
@@ -33,13 +33,17 @@ class Machine:
         address = self.registers[instruction.c] + instruction.b
         self.memory.write_word(address, self.registers[instruction.d])
 
+    def sign(self, instruction):
+        """Store -1, 0 or 1 for the signed word at direct address C."""
+        value = self.memory.read_word(instruction.c)
+        self.registers[instruction.b] = int(value > ZERO) - int(value < ZERO)
+
     def step(self):
         """Fetch current memory bytes afresh, allowing self-modifying code."""
-        handlers = {LOAD: self.load, READ: self.read, WRITE: self.write}
+        handlers = {LOAD: self.load, READ: self.read,
+                    WRITE: self.write, SIGN: self.sign}
         try:
             instruction = decode(self.memory.read(self.pc, COMMAND_BYTES))
-            if instruction.a not in handlers:
-                raise ValueError("sgn is introduced in stage 4")
             handlers[instruction.a](instruction)
         except ValueError as error:
             raise ValueError(f"PC {self.pc}: {error}") from error

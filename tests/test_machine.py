@@ -127,7 +127,7 @@ class MachineTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dump_xml(machine, start, end)
 
-    def test_sgn_not_implemented_yet(self):
-        """Stage 3 recognizes the opcode but cannot execute stage 4 ALU."""
-        with self.assertRaisesRegex(ValueError, "stage 4"):
-            execute("R0=sgn(M[1000])")
+    def test_sgn_of_zero_memory(self):
+        """Uninitialized data memory contains zero, whose sign is zero."""
+        machine = execute("R0=sgn(M[1000])")
+        self.assertEqual(machine.registers[0], 0)
