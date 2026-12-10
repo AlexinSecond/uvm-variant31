@@ -1,4 +1,7 @@
-"""Instruction layout and explicit machine limits."""
+"""Instruction layout and explicit machine limits.
+
+LAYOUTS describes each field as (name, least-significant bit, bit count).
+"""
 
 LOAD = 1
 READ = 5
@@ -19,7 +22,6 @@ SUCCESS = 0
 FAILURE = 1
 USAGE_ERROR = 2
 
-# Each field is described by (name, least-significant bit, bit count).
 LAYOUTS = {
     LOAD: (("a", 0, 3), ("b", 3, 16), ("c", 19, 3)),
     READ: (("a", 0, 3), ("b", 3, 3), ("c", 6, 11)),
